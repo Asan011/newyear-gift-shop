@@ -1,146 +1,195 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#10251f" />
-  <meta name="description" content="Выбери праздничную коробку и собери свой идеальный новогодний подарок." />
-  <title>Северный сюрприз — выбери свою коробку</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f7fb">
+  <meta name="description" content="Собери свой новогодний подарок: выбери коробку, добавь любимые мелочи и подари немного волшебства.">
+  <title>Noël — подарки с настроением</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="winter-backdrop" aria-hidden="true"></div>
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
 
   <div class="garland" aria-hidden="true">
-    <svg viewBox="0 0 1440 108" preserveAspectRatio="none">
-      <path class="garland-wire" d="M-15 4 C 180 16, 220 91, 390 78 S 660 8, 810 48 S 1080 106, 1235 52 S 1390 9, 1460 20" />
-      <g class="garland-lights">
-        <circle cx="55" cy="14" r="5"/><circle cx="125" cy="34" r="5"/><circle cx="205" cy="58" r="5"/><circle cx="286" cy="75" r="5"/>
-        <circle cx="375" cy="78" r="5"/><circle cx="470" cy="63" r="5"/><circle cx="560" cy="40" r="5"/><circle cx="655" cy="30" r="5"/>
-        <circle cx="755" cy="38" r="5"/><circle cx="850" cy="56" r="5"/><circle cx="950" cy="77" r="5"/><circle cx="1050" cy="80" r="5"/>
-        <circle cx="1150" cy="65" r="5"/><circle cx="1245" cy="46" r="5"/><circle cx="1340" cy="22" r="5"/><circle cx="1410" cy="15" r="5"/>
+    <svg class="garland-svg" viewBox="0 0 1440 82" preserveAspectRatio="none" role="presentation">
+      <defs>
+        <filter id="bulbGlow" x="-250%" y="-250%" width="600%" height="600%">
+          <feGaussianBlur stdDeviation="3.4" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <path class="garland-wire" d="M-10 13 C 170 76, 320 77, 490 38 S 780 -4, 960 34 S 1260 80, 1450 13"/>
+      <g class="garland-lights" filter="url(#bulbGlow)">
+        <g class="bulb bulb-a"><path d="M80 39v9"/><circle cx="80" cy="53" r="4.7"/></g>
+        <g class="bulb bulb-b"><path d="M178 61v8"/><circle cx="178" cy="73" r="4.3"/></g>
+        <g class="bulb bulb-c"><path d="M278 70v8"/><circle cx="278" cy="81" r="4.2"/></g>
+        <g class="bulb bulb-d"><path d="M382 63v8"/><circle cx="382" cy="75" r="4.5"/></g>
+        <g class="bulb bulb-e"><path d="M485 38v9"/><circle cx="485" cy="51" r="4.6"/></g>
+        <g class="bulb bulb-f"><path d="M590 17v9"/><circle cx="590" cy="30" r="4.2"/></g>
+        <g class="bulb bulb-g"><path d="M700 8v9"/><circle cx="700" cy="21" r="4.8"/></g>
+        <g class="bulb bulb-h"><path d="M812 10v9"/><circle cx="812" cy="23" r="4.1"/></g>
+        <g class="bulb bulb-i"><path d="M922 26v9"/><circle cx="922" cy="39" r="4.6"/></g>
+        <g class="bulb bulb-j"><path d="M1030 47v9"/><circle cx="1030" cy="60" r="4.2"/></g>
+        <g class="bulb bulb-k"><path d="M1140 65v8"/><circle cx="1140" cy="77" r="4.6"/></g>
+        <g class="bulb bulb-l"><path d="M1250 68v8"/><circle cx="1250" cy="80" r="4.1"/></g>
+        <g class="bulb bulb-m"><path d="M1360 42v9"/><circle cx="1360" cy="55" r="4.7"/></g>
       </g>
     </svg>
   </div>
 
-  <div class="side-ornaments side-left" aria-hidden="true">
-    <span class="bauble bauble-red"></span><span class="bauble bauble-gold"></span><span class="bauble bauble-blue"></span><span class="bauble bauble-green"></span><span class="bauble bauble-pink"></span>
-  </div>
-  <div class="side-ornaments side-right" aria-hidden="true">
-    <span class="bauble bauble-blue"></span><span class="bauble bauble-pink"></span><span class="bauble bauble-gold"></span><span class="bauble bauble-red"></span><span class="bauble bauble-green"></span>
-  </div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Noël — на главную">
+      <span class="brand-mark"><span>✳</span></span>
+      <span class="brand-copy"><strong>noël</strong><small>gift atelier</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a class="nav-link active" href="#top">Главная</a>
+      <a class="nav-link" href="#howItWorks">Как это работает</a>
+      <button class="nav-link" id="catalogNav">Каталог подарков</button>
+    </nav>
+    <button class="header-bag" id="headerBag" type="button" aria-label="Перейти к наполнению">
+      <span class="bag-icon">♡</span><span>Мой подарок</span><b id="headerCount">0</b>
+    </button>
+  </header>
 
-  <div class="site-shell">
-    <header class="topbar">
-      <a class="brand" href="#home" id="brandHome" aria-label="Северный сюрприз — главная">
-        <span class="brand-mark">✳</span>
-        <span class="brand-name"><strong>северный</strong><small>сюрприз</small></span>
-      </a>
-      <nav class="top-nav" aria-label="Основная навигация">
-        <button class="nav-step active" id="navBox" type="button"><span>01</span> Коробка</button>
-        <span class="nav-line"></span>
-        <button class="nav-step" id="navFill" type="button"><span>02</span> Наполнение</button>
-      </nav>
-      <div class="season-pill"><i></i> Новогодняя коллекция</div>
-    </header>
+  <main id="top">
+    <section class="selection-screen" id="selectionScreen">
+      <div class="intro-block">
+        <div class="eyebrow"><span class="eyebrow-spark">✦</span> НЕ ПРОСТО ПОДАРОК — ВПЕЧАТЛЕНИЕ</div>
+        <h1>Маленькая коробка.<br><em>Большое волшебство.</em></h1>
+        <p class="intro-copy">Начни с упаковки — а мы поможем собрать внутри всё, что заставит улыбнуться.</p>
+      </div>
 
-    <main>
-      <!-- ШАГ 1: выбор коробки -->
-      <section class="screen selection-screen active" id="home" aria-labelledby="heroTitle">
-        <div class="selection-intro">
-          <div class="eyebrow"><span>✦</span> КОЛЛЕКЦИЯ ПРАЗДНИКА 2026 <span>✦</span></div>
-          <h1 id="heroTitle">Пусть магия начнётся<br /><em>с красивой коробки.</em></h1>
-          <p>Выбери упаковку, которая понравится с первого взгляда. А дальше мы вместе наполним её маленькими радостями.</p>
+      <div class="selection-heading">
+        <div>
+          <span class="step-kicker">ШАГ 01 / 02</span>
+          <h2>Выбери свою коробку</h2>
         </div>
+        <div class="swipe-note"><span class="swipe-arrows">↔</span> Листай, чтобы посмотреть все варианты</div>
+      </div>
 
-        <div class="carousel-wrap">
-          <div class="carousel-topline"><span class="carousel-caption"><i></i> ВЫБЕРИ СВОЙ СТИЛЬ</span><span class="auto-caption">Листай коллекцию <b>← →</b></span></div>
-          <button class="carousel-arrow arrow-prev" id="prevBox" type="button" aria-label="Предыдущая коробка">←</button>
-          <div class="box-carousel" id="boxCarousel" aria-live="polite"></div>
-          <button class="carousel-arrow arrow-next" id="nextBox" type="button" aria-label="Следующая коробка">→</button>
-          <div class="carousel-bottom">
-            <div class="carousel-dots" id="carouselDots" aria-label="Выбрать коробку"></div>
-            <div class="box-counter"><strong id="boxCurrent">01</strong><span>/</span><span id="boxTotal">05</span></div>
+      <div class="carousel-shell" aria-label="Выбор подарочной коробки">
+        <button class="carousel-arrow arrow-prev" id="prevBox" type="button" aria-label="Предыдущая коробка"><span>‹</span></button>
+        <div class="carousel-stage" id="carouselStage">
+          <button class="side-slide side-prev" id="prevPreview" type="button" aria-label="Выбрать предыдущую коробку">
+            <span class="side-gift-wrap"><span class="gift-mini" id="prevGift"></span></span>
+            <span class="side-slide-name" id="prevName"></span>
+          </button>
+          <div class="featured-slide" id="featuredSlide" aria-live="polite">
+            <div class="selected-ribbon"><span class="ribbon-star">✦</span> ВЫБОР МОМЕНТА</div>
+            <div class="gift-aura"></div>
+            <div class="gift-platform"><span></span></div>
+            <div class="gift-scene" id="featuredGift" aria-label="Объёмная подарочная коробка"></div>
+            <div class="glint glint-one">✦</div><div class="glint glint-two">✧</div><div class="glint glint-three">·</div>
           </div>
+          <button class="side-slide side-next" id="nextPreview" type="button" aria-label="Выбрать следующую коробку">
+            <span class="side-gift-wrap"><span class="gift-mini" id="nextGift"></span></span>
+            <span class="side-slide-name" id="nextName"></span>
+          </button>
         </div>
+        <button class="carousel-arrow arrow-next" id="nextBox" type="button" aria-label="Следующая коробка"><span>›</span></button>
+      </div>
 
-        <div class="selection-footer">
-          <div class="selection-promise"><span class="promise-icon">✧</span><span><strong>Особенная упаковка</strong><small>Каждая коробка — часть подарка</small></span></div>
-          <div class="selection-promise"><span class="promise-icon">❄</span><span><strong>Собери сам</strong><small>Выбирай только то, что любишь</small></span></div>
-          <button class="primary-button choose-box-button" id="chooseBox" type="button">Выбрать эту коробку <span>↗</span></button>
+      <div class="selection-details" id="selectionDetails">
+        <div class="box-detail-copy">
+          <div class="box-name-line"><h3 id="selectedName">Снежный атлас</h3><span class="limited-tag" id="selectedTag">Бестселлер</span></div>
+          <p id="selectedDescription">Нежная матовая фактура, атласная лента и ощущение первого снега.</p>
+          <div class="box-swatches" id="boxDots" aria-label="Быстрый выбор коробки"></div>
         </div>
-      </section>
-
-      <!-- ШАГ 2: наполнение -->
-      <section class="screen builder-screen" id="catalog" aria-labelledby="builderTitle" hidden>
-        <div class="builder-heading">
-          <button class="back-button" id="backHome" type="button"><span>←</span> К выбору коробки</button>
-          <div class="eyebrow"><span>✦</span> ШАГ 2 ИЗ 2 <span>✦</span></div>
-          <h2 id="builderTitle">Теперь добавим <em>волшебства</em></h2>
-          <p>Выбирай подарки, которые сделают эту коробку по-настоящему твоей.</p>
+        <div class="selection-action">
+          <div class="box-price"><span>от</span><strong id="selectedPrice">690 сом</strong></div>
+          <button class="primary-button" id="chooseBox" type="button">Выбрать эту коробку <span class="button-arrow">↗</span></button>
         </div>
+      </div>
 
-        <div class="builder-layout">
-          <section class="catalog-panel" aria-label="Товары для подарка">
-            <div class="catalog-toolbar">
-              <div><span class="section-kicker">НАПОЛНЕНИЕ</span><h3>Что положим внутрь?</h3></div>
-              <label class="search-box"><span aria-hidden="true">⌕</span><input id="productSearch" type="search" placeholder="Найти подарок" aria-label="Найти подарок" /></label>
-            </div>
-            <div class="category-tabs" id="categoryTabs" aria-label="Категории товаров">
-              <button class="category-tab active" data-category="all" type="button">Все подарки</button>
-              <button class="category-tab" data-category="sweet" type="button">🍫 Сладкое</button>
-              <button class="category-tab" data-category="cozy" type="button">🧣 Уют</button>
-              <button class="category-tab" data-category="beauty" type="button">🕯 Забота</button>
-              <button class="category-tab" data-category="decor" type="button">✨ Декор</button>
-            </div>
-            <div class="product-grid" id="productGrid"></div>
-            <div class="empty-state" id="emptyState" hidden>Ничего не нашлось. Попробуй другое название ✨</div>
-          </section>
-
-          <aside class="gift-summary" aria-label="Ваш подарок">
-            <div class="summary-topline"><span class="section-kicker">ТВОЙ ПОДАРОК</span><span class="live-label"><i></i> Собирается</span></div>
-            <div class="chosen-box-card">
-              <div class="chosen-box-art" id="summaryBoxArt"></div>
-              <div class="chosen-box-meta"><span>ВЫБРАННАЯ КОРОБКА</span><strong id="summaryBoxName">Северное сияние</strong><button type="button" id="changeBox">Изменить коробку ↗</button></div>
-            </div>
-            <div class="selected-title-row"><h3>Внутри подарка</h3><span id="selectedCount">0 предметов</span></div>
-            <div class="selected-list" id="selectedList"><div class="empty-basket"><span>✧</span><p>Пока здесь пусто</p><small>Добавь что-нибудь красивое из каталога</small></div></div>
-            <div class="summary-divider"></div>
-            <div class="price-row"><span>Наполнение</span><strong id="subtotal">0 сом</strong></div>
-            <div class="price-row box-price-row"><span>Подарочная коробка</span><strong id="boxPrice">450 сом</strong></div>
-            <div class="total-row"><span>Итого</span><strong id="totalPrice">450 <small>сом</small></strong></div>
-            <button class="primary-button checkout-button" id="checkoutButton" type="button" disabled>Оформить подарок <span>↗</span></button>
-            <p class="summary-footnote">♡ Упакуем с заботой и праздничным настроением</p>
-          </aside>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer"><span>© 2026 Северный сюрприз</span><span>С теплом, от нас — вам <b>✳</b></span><a href="#home" id="footerTop">Наверх ↑</a></footer>
-  </div>
-
-  <!-- Оформление заказа -->
-  <div class="modal-backdrop" id="checkoutModal" hidden>
-    <section class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="modal-close" id="closeModal" type="button" aria-label="Закрыть">×</button>
-      <div class="eyebrow"><span>✦</span> ПОСЛЕДНИЙ ШТРИХ <span>✦</span></div>
-      <h2 id="modalTitle">Кому готовим <em>чудо?</em></h2>
-      <p class="modal-intro">Оставь контакты — и мы свяжемся, чтобы уточнить детали заказа.</p>
-      <form id="orderForm">
-        <label>Твоё имя<input name="name" type="text" placeholder="Например, Асан" required minlength="2" /></label>
-        <label>Номер телефона<input name="phone" type="tel" placeholder="+996 700 123 456" required /></label>
-        <label>Пожелание к подарку <span class="optional">необязательно</span><textarea name="note" rows="3" placeholder="Добавить открытку, особую упаковку..."></textarea></label>
-        <div class="modal-total"><span>Сумма заказа</span><strong id="modalTotal">450 сом</strong></div>
-        <button class="primary-button modal-submit" type="submit">Отправить заявку <span>↗</span></button>
-        <small class="privacy-note">Демо-форма: заявка пока не отправляется в магазин.</small>
-      </form>
-      <div class="success-message" id="successMessage" hidden><span class="success-icon">✦</span><h3>Подарок почти готов!</h3><p>Это демонстрационная версия сайта. Подключим форму к Telegram или CRM, чтобы заявки приходили тебе.</p><button class="primary-button" id="finishOrder" type="button">Отлично!</button></div>
+      <div class="micro-assurances">
+        <div><span class="assurance-icon">✧</span><span><b>С любовью</b><small>Каждая деталь продумана</small></span></div>
+        <i></i>
+        <div><span class="assurance-icon">♧</span><span><b>Твоя композиция</b><small>Собери именно свой подарок</small></span></div>
+        <i></i>
+        <div><span class="assurance-icon">⌁</span><span><b>Бережная доставка</b><small>Подарок приедет целым</small></span></div>
+      </div>
+      <div class="scroll-cue"><span></span> НЕМНОГО НИЖЕ — ЕЩЁ БОЛЬШЕ ВОЛШЕБСТВА</div>
     </section>
+
+    <section class="builder-screen hidden" id="builderScreen">
+      <div class="builder-topline">
+        <button class="back-button" id="backToBoxes" type="button"><span>←</span> Все коробки</button>
+        <div class="progress-steps"><span class="progress-done">01 <b>Коробка</b></span><i></i><span class="progress-current">02 <b>Наполнение</b></span></div>
+      </div>
+      <div class="builder-heading">
+        <span class="step-kicker">ШАГ 02 / 02</span>
+        <h1>Теперь добавим <em>немного магии.</em></h1>
+        <p>Выбирай то, что хочется подарить. Мы красиво уложим всё в твою коробку.</p>
+      </div>
+      <div class="builder-layout">
+        <div class="catalog-column">
+          <div class="catalog-toolbar">
+            <div class="catalog-filters" id="categoryFilters">
+              <button class="filter-chip active" data-category="all" type="button">Всё</button>
+              <button class="filter-chip" data-category="sweet" type="button">Сладкое</button>
+              <button class="filter-chip" data-category="cozy" type="button">Уют</button>
+              <button class="filter-chip" data-category="care" type="button">Забота</button>
+              <button class="filter-chip" data-category="decor" type="button">Детали</button>
+            </div>
+            <label class="search-box"><span>⌕</span><input id="productSearch" type="search" placeholder="Найти подарок" autocomplete="off"></label>
+          </div>
+          <div class="product-grid" id="productGrid"></div>
+          <p class="catalog-footnote">* Ассортимент и цены примерные — их можно заменить на товары твоего магазина.</p>
+        </div>
+        <aside class="gift-summary" id="giftSummary">
+          <div class="summary-header"><div><span class="step-kicker">ТВОЯ КОМПОЗИЦИЯ</span><h3>Подарок для кого-то особенного</h3></div><span class="summary-sparkle">✦</span></div>
+          <div class="summary-box-preview"><div class="summary-gift-mini" id="summaryGift"></div><div><b id="summaryBoxName">Снежный атлас</b><small id="summaryBoxType">Подарочная коробка</small></div><strong id="summaryBoxPrice">690 сом</strong></div>
+          <div class="summary-items-label"><span>Наполнение</span><span id="itemsCount">Пока пусто</span></div>
+          <div class="summary-items" id="summaryItems"><div class="empty-summary"><span>✧</span><p>Здесь появятся выбранные подарки</p></div></div>
+          <div class="summary-total"><span>Итого</span><strong id="totalPrice">690 сом</strong></div>
+          <button class="primary-button summary-cta" id="checkoutButton" type="button" disabled>Оформить подарок <span class="button-arrow">↗</span></button>
+          <p class="summary-note">Без спешки. Красиво упакуем и бережно доставим.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="how-section" id="howItWorks">
+      <div class="how-inner">
+        <span class="step-kicker">ПРОСТО. КРАСИВО. ОТ ДУШИ.</span>
+        <h2>Три шага до <em>«вау!»</em></h2>
+        <div class="how-grid">
+          <article><span class="how-number">01</span><div class="how-icon">▱</div><h3>Выбери коробку</h3><p>Найди оттенок и стиль, который подходит именно твоему человеку.</p></article>
+          <article><span class="how-number">02</span><div class="how-icon">✧</div><h3>Добавь любимое</h3><p>Собери собственный набор из сладостей, уютных вещей и милых деталей.</p></article>
+          <article><span class="how-number">03</span><div class="how-icon">♡</div><h3>Подари эмоции</h3><p>Мы подготовим подарок, чтобы момент вручения стал особенным.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="footer-brand" href="#top">noël <span>gift atelier</span></a><span>Создано с теплом к самому волшебному времени года.</span><span class="footer-year">© Noël 2026</span></footer>
+
+  <div class="checkout-modal hidden" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card">
+      <button class="modal-close" type="button" data-close-modal aria-label="Закрыть">×</button>
+      <div class="modal-sparkle">✦</div>
+      <span class="step-kicker">ПОСЛЕДНИЙ ШТРИХ</span>
+      <h2 id="checkoutTitle">Кому готовим <em>волшебство?</em></h2>
+      <p class="modal-intro">Оставь контакты — и мы свяжемся, чтобы уточнить детали заказа.</p>
+      <form id="checkoutForm">
+        <label>Твоё имя<input name="name" type="text" placeholder="Как к тебе обращаться" required minlength="2"></label>
+        <label>Номер телефона<input name="phone" type="tel" placeholder="+996 700 000 000" required minlength="7"></label>
+        <label>Пожелание <span class="optional-label">необязательно</span><textarea name="note" rows="2" placeholder="Например, добавить открытку…"></textarea></label>
+        <div class="modal-order-total"><span>Сумма заказа</span><strong id="modalTotal">690 сом</strong></div>
+        <button class="primary-button modal-submit" type="submit">Отправить заявку <span class="button-arrow">↗</span></button>
+      </form>
+      <p class="demo-note">Демо-форма: для приёма реальных заказов подключим Telegram или CRM.</p>
+    </div>
   </div>
 
+  <div class="mobile-order-bar" id="mobileOrderBar" aria-label="Текущая стоимость подарка">
+    <div><small>Итого сейчас</small><strong id="mobileTotalPrice">690 сом</strong></div>
+    <button type="button" id="mobileCheckoutButton">К оформлению <span>↗</span></button>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="script.js"></script>
 </body>
 </html>
